@@ -1,6 +1,10 @@
 {
   "name": "helixsr-decky",
   "version": "0.1.53",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dawoodtogoo2020-code/HelixSR-Decky.git"
+  },
   "description": "HelixSR manager for Decky Loader",
   "type": "module",
   "license": "MIT",
