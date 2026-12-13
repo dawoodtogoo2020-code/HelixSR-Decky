@@ -1,5 +1,7 @@
 # HelixSR Decky
 
+**0.1.54 download recovery.** An interrupted release download retries once from the beginning. The plugin verifies the archive size and SHA-256 before installation.
+
 **0.1.53 DX11 upscaling:** God of War (2018) and the Windows DX11 version of Baldur’s Gate 3 can use HelixSR Scaler through Proton. Select Model E (2.0.0) or HLX FSR 4 Lite (3.4.1), then select DLSS in the game. The plugin configures the DX11 FFX bridge with frame generation off. In-game results on Deck are pending.
 
 **0.1.52 Game detection and setup:** God of War (2018) exposed a 50,000-file scan limit. The scanner now handles up to one million files and 200,000 folders per game. For games with multiple executables, including Jedi: Survivor, Decky now remembers the executable and selected model when Steam reopens the panel. These cases have automated regression coverage. Steam Deck gameplay confirmation is pending.
@@ -30,7 +32,7 @@
 
 **0.1.40 recovery fixes:** adds a reviewed **Reset HelixSR setup** action for stale native installations and shorter warning cards with expandable details. See the [recovery steps](STATUS_GUIDE.md#resetting-a-native-installation-after-a-game-update). Automated checks passed; Cyberpunk recovery and gameplay still need an on-device retest.
 
-**Latest:** Decky **0.1.53** includes **HLX FSR 4 (AMD FSR 4.1.2 Lite)** through the reviewed **HelixSR 3.4.1** release, with **HLX FSR 4 Full** and **HelixSR FG** as Scaler choices. Earlier HLX releases are no longer offered; games installed with them keep working and can update. Install [HelixSR-Decky-0.1.53.zip](https://github.com/dawoodtogoo2020-code/HelixSR-Decky/releases/download/v0.1.53/HelixSR-Decky-0.1.53.zip) from the [v0.1.53 release](https://github.com/dawoodtogoo2020-code/HelixSR-Decky/releases/tag/v0.1.53). Select the HLX model explicitly; Model E / HelixSR 2.0.0 remains the default. SteamOS gameplay, image quality, performance and frame generation with HLX remain unverified. See [installation, testing and rollback](docs/hlx-fsr.md). Desktop 0.1.21 changes are included in source; no 0.1.21 AppImage is published.
+**Latest:** Decky **0.1.54** includes **HLX FSR 4 (AMD FSR 4.1.2 Lite)** through the reviewed **HelixSR 3.4.1** release, with **HLX FSR 4 Full** and **HelixSR FG** as Scaler choices. Earlier HLX releases are no longer offered; games installed with them keep working and can update. Install [HelixSR-Decky-0.1.54.zip](https://github.com/dawoodtogoo2020-code/HelixSR-Decky/releases/download/v0.1.54/HelixSR-Decky-0.1.54.zip) from the [v0.1.54 release](https://github.com/dawoodtogoo2020-code/HelixSR-Decky/releases/tag/v0.1.54). Select the HLX model explicitly; Model E / HelixSR 2.0.0 remains the default. SteamOS gameplay, image quality, performance and frame generation with HLX remain unverified. See [installation, testing and rollback](docs/hlx-fsr.md). Desktop 0.1.21 changes are included in source; no 0.1.21 AppImage is published.
 
 Decky **0.1.36** reuses the library list when opening dropdowns, selects **HelixSR 2.0.0** by default and offers a verified repair for missing managed files. **Refresh library and status** still rescans the library. Older releases are labeled explicitly, and package review is explained separately from game installation warnings. Frame-generation controls do not establish gameplay compatibility; see [settings and validation limits](UPGRADE_2.0.md).
 
@@ -40,7 +42,7 @@ Created by Blackheart909. HelixSR is developed separately by [Lone Wolf](https:/
 
 [Support Blackheart909 on Ko-fi](https://ko-fi.com/blackheart909). Optional support helps with my work on this independent plugin and my other projects. HelixSR is developed separately by Lone Wolf.
 
-[Download Decky 0.1.53 install ZIP](https://github.com/dawoodtogoo2020-code/HelixSR-Decky/releases/download/v0.1.53/HelixSR-Decky-0.1.53.zip) · [All releases](https://github.com/dawoodtogoo2020-code/HelixSR-Decky/releases) · [Step-by-step installation guide](INSTALL_GUIDE.md) · [Video setup guide by Deck Wizard](https://www.youtube.com/watch?v=lI_TUm_fPKU) · [Desktop AppImage and guide](DESKTOP_GUIDE.md) · [OptiScaler setup](OPTISCALER_GUIDE.md) · [Report a problem](https://github.com/dawoodtogoo2020-code/HelixSR-Decky/issues/new?template=bug_report.yml)
+[Download Decky 0.1.54 install ZIP](https://github.com/dawoodtogoo2020-code/HelixSR-Decky/releases/download/v0.1.54/HelixSR-Decky-0.1.54.zip) · [All releases](https://github.com/dawoodtogoo2020-code/HelixSR-Decky/releases) · [Step-by-step installation guide](INSTALL_GUIDE.md) · [Video setup guide by Deck Wizard](https://www.youtube.com/watch?v=lI_TUm_fPKU) · [Desktop AppImage and guide](DESKTOP_GUIDE.md) · [OptiScaler setup](OPTISCALER_GUIDE.md) · [Report a problem](https://github.com/dawoodtogoo2020-code/HelixSR-Decky/issues/new?template=bug_report.yml)
 
 Use the **install ZIP** in Decky. Developer source archives, including older `-source.zip` files and GitHub's **Source code** downloads, cannot run as a plugin. If Decky reports **Failed to fetch dynamically imported module**, follow the [repair steps](INSTALL_GUIDE.md#failed-to-fetch-dynamically-imported-module).
 
