@@ -1937,30 +1937,45 @@ class Manager:
             # Work is exclusively owned by this job. Logs and successful package remain.
             shutil.rmtree(work, ignore_errors=True)
 
+    def _download_archive(self, release, archive, job):
+        request = urllib.request.Request(release['url'], headers={'User-Agent': 'HelixSR-Decky'})
+        hint = ('Check for an update to HelixSR Decky under Plugin updates.'
+                if release.get('metadata_source') == 'reviewed-release' else 'Check upstream updates.')
+        for attempt in range(2):
+            if self.cancel.is_set():
+                raise ValueError('Cancelled')
+            if attempt:
+                job['message'] = 'Incomplete release download; retrying from the beginning'
+            size = 0
+            with urllib.request.urlopen(request, timeout=30, context=https_context()) as response, archive.open('wb') as out:
+                while True:
+                    if self.cancel.is_set():
+                        raise ValueError('Cancelled')
+                    try:
+                        chunk = response.read(1 << 20)
+                    except (http.client.IncompleteRead, ConnectionError, TimeoutError):
+                        break
+                    if not chunk:
+                        break
+                    size += len(chunk)
+                    if size > release['size']:
+                        raise ValueError('Release exceeds advertised size. No game files were changed. ' + hint)
+                    out.write(chunk)
+            if self.cancel.is_set():
+                raise ValueError('Cancelled')
+            if size == release['size']:
+                if sha(archive) != release['sha256']:
+                    raise ValueError('Release SHA256 mismatch. No game files were changed. ' + hint)
+                return
+        raise ValueError(f"Release download incomplete after two attempts ({size} of {release['size']} bytes on "
+                         f"the last attempt). Check the connection and retry. {hint} No game files were changed.")
+
     def _download_and_build(self, release, selected, companion, work, archive, package, modern, job):
         """Download the official release into work and build its network; returns the model identity."""
         job['message'] = 'Downloading official release'
         if shutil.disk_usage(companion).free < (3 << 30):
             raise ValueError('At least 3 GiB free space is required for preparation')
-        with urllib.request.urlopen(urllib.request.Request(release['url'], headers={'User-Agent': 'HelixSR-Decky'}), timeout=30, context=https_context()) as response, archive.open('wb') as out:
-            size = 0
-            while True:
-                if self.cancel.is_set():
-                    raise ValueError('Cancelled')
-                chunk = response.read(1 << 20)
-                if not chunk:
-                    break
-                size += len(chunk)
-                if size > release['size']:
-                    raise ValueError('Release exceeds advertised size')
-                out.write(chunk)
-        if size != release['size'] or sha(archive) != release['sha256']:
-            if release.get('metadata_source') == 'reviewed-release':
-                # Upstream sometimes rebuilds a release in place; only a plugin update can review the new files.
-                raise ValueError(f"Release SHA256 or size mismatch: upstream re-published HelixSR {release['version']} "
-                                 'after this plugin version reviewed it. No game files were changed. Update HelixSR Decky '
-                                 'under Plugin updates, then install again.')
-            raise ValueError('Release SHA256 or size mismatch; upstream may have replaced the archive. Check for updates and retry')
+        self._download_archive(release, archive, job)
         if hlx_fsr_release.modern(release):
             # Only consume individually pinned members. Do not run setup, fetch a driver,
             # or execute the Model E converter to prepare the SDK-built FSR payload.
